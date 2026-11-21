@@ -16,18 +16,20 @@ import OfflineScreen from "@components/OfflineScreen";
 import BrandedPageLoader from "@components/BrandedPageLoader";
 import RouteSEO from "@components/SEO/RouteSEO";
 import { seoPath } from "@/seo/pageMeta";
+import { pageLoaders } from "@/routes/pageLoaders";
+import { usePrefetchPages } from "@/hooks/usePrefetchPages";
 
-const Home = lazy(() => import("@pages/Home"));
-const About = lazy(() => import("@pages/About"));
-const History = lazy(() => import("@pages/History"));
-const Services = lazy(() => import("@pages/Services"));
-const Contact = lazy(() => import("@pages/Contact"));
-const MissionVision = lazy(() => import("@pages/MissionVision"));
-const Location = lazy(() => import("@pages/Location"));
-const Projects = lazy(() => import("@pages/Projects"));
-const Program = lazy(() => import("@pages/Program"));
-const ServiceDetail = lazy(() => import("@pages/ServiceDetail"));
-const DefaultPage = lazy(() => import("@pages/DefaultPage"));
+const Home = lazy(pageLoaders.Home);
+const About = lazy(pageLoaders.About);
+const History = lazy(pageLoaders.History);
+const Services = lazy(pageLoaders.Services);
+const Contact = lazy(pageLoaders.Contact);
+const MissionVision = lazy(pageLoaders.MissionVision);
+const Location = lazy(pageLoaders.Location);
+const Projects = lazy(pageLoaders.Projects);
+const Program = lazy(pageLoaders.Program);
+const ServiceDetail = lazy(pageLoaders.ServiceDetail);
+const DefaultPage = lazy(pageLoaders.DefaultPage);
 
 function useNetworkGate() {
   // Default to "ok" when there is no navigator (build-time prerender): the
@@ -95,6 +97,7 @@ function useNetworkGate() {
 }
 
 function RoutedMain() {
+  usePrefetchPages();
   const location = useLocation();
   const navigationType = useNavigationType();
   // Remounting on route change replays the content-in animation. Keyed on the

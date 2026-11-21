@@ -7,6 +7,7 @@ import Reveal from "@components/Reveal";
 import SectionHeader from "@components/SectionHeader";
 import { useAutoAdvance } from "@/hooks/useAutoAdvance";
 import { useInView } from "@/hooks/useInView";
+import { usePreloadImage } from "@/hooks/usePreloadImage";
 import { cdnImage, cdnVideo } from "@/utils/cdn";
 import { SECTION_BACKGROUNDS } from "@/seo/sectionBackgrounds";
 import { companyWithHeartData } from "./data";
@@ -21,6 +22,8 @@ const HomeCompanyWithHeartSection = () => {
   const [currentSlide] = useAutoAdvance(slides.length, SLIDE_INTERVAL_MS, {
     active: isMediaInView,
   });
+
+  usePreloadImage(isMediaInView ? slides[(currentSlide + 1) % slides.length] : null);
 
   return (
     <LazyBackground
