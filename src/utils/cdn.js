@@ -1,4 +1,5 @@
-import { CDN_IMAGES, CDN_VIDEOS, CDN_ASSET_VERSION } from "@/seo/constants";
+import { CDN_BASE, CDN_IMAGES, CDN_VIDEOS, CDN_ASSET_VERSION } from "@/seo/constants";
+import cdnVersions from "@/constants/cdnVersions.json";
 import {
   BACKGROUND_VARIANT_WIDTH,
   DEFAULT_VARIANT_WIDTH,
@@ -9,15 +10,9 @@ import {
 const VARIANT_SOURCE_PATTERN = /^(.+)\.(jpe?g|png)(\?.*)?$/i;
 const FILE_STEM_PATTERN = /\/([^/]+)\.[^./?]+(\?.*)?$/;
 
-/**
- * Cache-busting query param. The DO Spaces CDN (and browsers) cache each
- * exact URL for an hour, so overwriting a file on Spaces under the same name
- * doesn't reach visitors who already have it cached until that hour is up.
- * Bumping CDN_ASSET_VERSION changes every CDN URL's querystring, which forces
- * both the CDN edge and browsers to fetch fresh copies immediately.
- */
 function versioned(url) {
-  return `${url}?v=${CDN_ASSET_VERSION}`;
+  const fileKey = url.slice(CDN_BASE.length + 1);
+  return `${url}?v=${cdnVersions[fileKey] ?? CDN_ASSET_VERSION}`;
 }
 
 /** CDN image URL from a path relative to the images root. */

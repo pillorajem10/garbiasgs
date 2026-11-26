@@ -1,6 +1,4 @@
-import { CDN_IMAGES } from "./constants";
-
-const bg = (file) => `${CDN_IMAGES}/${file}`;
+import { cdnImage as bg } from "@/utils/cdn";
 
 export const SECTION_BACKGROUNDS = {
   homeMissionVision: bg("20250328_084226.jpg"),
