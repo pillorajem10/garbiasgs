@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
 import { useAutoplayAllowed } from "@/hooks/useAutoplayAllowed";
-import { cdnVideoPoster } from "@/utils/cdn";
+import { videoPoster } from "@/constants/videoPosters";
 
 /**
  * Loads a video only once its container is in view, and never earlier.
@@ -18,7 +18,7 @@ import { cdnVideoPoster } from "@/utils/cdn";
 export default function LazyVideo({
   src,
   className,
-  poster = cdnVideoPoster(src),
+  poster = videoPoster(src),
   controls = false,
 }) {
   const ref = useRef(null);

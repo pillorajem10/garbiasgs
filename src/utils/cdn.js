@@ -8,7 +8,6 @@ import {
 } from "@/constants/imageVariants";
 
 const VARIANT_SOURCE_PATTERN = /^(.+)\.(jpe?g|png)(\?.*)?$/i;
-const FILE_STEM_PATTERN = /\/([^/]+)\.[^./?]+(\?.*)?$/;
 
 function versioned(url) {
   const fileKey = url.slice(CDN_BASE.length + 1);
@@ -82,12 +81,4 @@ export function studioPhotoSources(photoPath) {
     webpSrcSet: photoSrcSet("webp"),
     defaultSrc: photoUrl(DEFAULT_VARIANT_WIDTH, "webp"),
   };
-}
-
-export function cdnVideoPoster(videoSrc) {
-  if (!OPTIMIZED_VARIANTS_ARE_UPLOADED) return undefined;
-  const match = FILE_STEM_PATTERN.exec(videoSrc);
-  if (!match) return undefined;
-  const [, stem, query = ""] = match;
-  return `${CDN_IMAGES}/posters/${stem}.webp${query}`;
 }

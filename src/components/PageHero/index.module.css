@@ -197,6 +197,10 @@
 }
 
 @media (max-width: 767px) {
+  .video {
+    animation: none;
+  }
+
   .breadcrumbs,
   .eyebrow,
   .headline,
