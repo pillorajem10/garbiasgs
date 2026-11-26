@@ -41,7 +41,7 @@ const LocationMapSection = () => (
 
         <Reveal delay={150} className={styles.mapFrame}>
           <iframe
-            title={`${BUSINESS.legalName} office location map`}
+            title={"Garbia Group office location map"}
             src={MAP_EMBED}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

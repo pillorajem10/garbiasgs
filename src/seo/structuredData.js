@@ -64,10 +64,9 @@ export const ORGANIZATION_NODE = {
   "@type": ["Organization", "ProfessionalService", "GeneralContractor"],
   "@id": ORG_ID,
   name: SITE_NAME,
-  legalName: BUSINESS.legalName,
   alternateName: BRAND_ALTERNATE_NAMES,
   description:
-    "Garbia Group (Garbia Builders and Technology Solutions, OPC — formerly Garbia Structural and Geotechnical Solutions) is a Philippine geotechnical engineering and construction services company providing soil investigation, site investigation, laboratory testing, geotechnical reports, micropiling, and ground improvement works.",
+    "Garbia Group (formerly Garbia Structural and Geotechnical Solutions) is a Philippine geotechnical engineering and construction services company providing soil investigation, site investigation, laboratory testing, geotechnical reports, micropiling, and ground improvement works.",
   url: `${SITE_URL}/`,
   // Must be the brand mark visitors actually see. This pointed at the previous
   // CDN logo, which the site no longer displays anywhere — structured data has
@@ -116,7 +115,7 @@ export const ORGANIZATION_NODE = {
 export const PLACE_NODE = {
   "@type": "Place",
   "@id": PLACE_ID,
-  name: BUSINESS.legalName,
+  name: SITE_NAME,
   address: POSTAL_ADDRESS,
   geo: {
     "@type": "GeoCoordinates",

@@ -1,7 +1,7 @@
 export const HISTORY_ERAS = [
   {
     title: "Origin",
-    text: "Garbia Builders and Technology Solutions, OPC is a One Person Corporation that traces its origin to Garbia Structural and Geotechnical Solutions (GSGS), which was established in April 2018 in Cainta, Rizal as an underground drilling contractor and soil testing laboratory. GSGS provided soil investigation, geotechnical laboratory testing, and bored piling works in support of structural design and foundation engineering requirements.",
+    text: "Garbia Group traces its origin to Garbia Structural and Geotechnical Solutions (GSGS), which was established in April 2018 in Cainta, Rizal as an underground drilling contractor and soil testing laboratory. GSGS provided soil investigation, geotechnical laboratory testing, and bored piling works in support of structural design and foundation engineering requirements.",
   },
   {
     title: "Technical growth",
@@ -9,11 +9,11 @@ export const HISTORY_ERAS = [
   },
   {
     title: "Corporate transition",
-    text: "In support of its strategic direction, organizational growth and service expansion, the company formally transitioned to its corporate structure under the name Garbia Builders and Technology Solutions, OPC. Under this corporate entity, the organization continues to deliver its core geotechnical services—including soil testing, subsurface investigation, and bored piling works—while expanding its capability to include building construction and related engineering and construction services. The organization now provides comprehensive, end-to-end technical and construction support, reinforcing its position as trusted partner in infrastructure and development.",
+    text: "In support of its strategic direction, organizational growth and service expansion, the company formally transitioned to its corporate structure under the name Garbia Group. Under this corporate entity, the organization continues to deliver its core geotechnical services—including soil testing, subsurface investigation, and bored piling works—while expanding its capability to include building construction and related engineering and construction services. The organization now provides comprehensive, end-to-end technical and construction support, reinforcing its position as trusted partner in infrastructure and development.",
   },
   {
     title: "Quality management",
-    text: "Garbia Builders and Technology Solutions, OPC operates under an established Quality Management System (QMS) aligned with ISO 9001:2015 standards. This ensures consistent service delivery, compliance with statutory and regulatory requirements, and continuous improvement of processes. The organization is committed to maintaining the effectiveness of its quality management system through quality planning, risk-based thinking, operational control, and performance evaluation across all geotechnical and construction activities.",
+    text: "Garbia Group operates under an established Quality Management System (QMS) aligned with ISO 9001:2015 standards. This ensures consistent service delivery, compliance with statutory and regulatory requirements, and continuous improvement of processes. The organization is committed to maintaining the effectiveness of its quality management system through quality planning, risk-based thinking, operational control, and performance evaluation across all geotechnical and construction activities.",
   },
   {
     title: "Facilities and people",

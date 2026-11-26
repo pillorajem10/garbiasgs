@@ -35,9 +35,8 @@ const HomeIntroSection = () => (
         titleId="home-intro-heading"
         intro={
           <>
-            <strong>Garbia Group</strong> — registered as{" "}
-            <strong>{BUSINESS.legalName}</strong>, formerly Garbia Structural and
-            Geotechnical Solutions (GSGS) — is a geotechnical engineering and
+            <strong>Garbia Group</strong>, formerly Garbia Structural and
+            Geotechnical Solutions (GSGS), is a geotechnical engineering and
             construction services company based in {BUSINESS.addressLocality},{" "}
             {BUSINESS.addressRegion}. Since {BUSINESS.foundingYear} we have carried
             out soil investigation, geotechnical testing, and foundation works for
