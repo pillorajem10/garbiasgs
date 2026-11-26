@@ -12,6 +12,8 @@
 }
 
 .frame {
+  width: min(100%, max(22rem, calc((100svh - var(--nav-height) - 1.5rem) * 1.5)));
+  margin-inline: auto;
   overflow: hidden;
   border-top: 3px solid var(--color-cta);
   border-radius: var(--radius-sharp);

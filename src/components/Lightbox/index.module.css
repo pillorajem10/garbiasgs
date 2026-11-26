@@ -215,6 +215,13 @@
   }
 }
 
+@media (max-height: 500px) {
+  .caption,
+  .thumbnailStrip {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .imageReady,

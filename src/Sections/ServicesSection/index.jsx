@@ -37,7 +37,7 @@ const ServicesSection = () => (
         >
           <div className={styles.imageFrame}>
             <OptimizedImage
-              sizes="(max-width: 900px) 100vw, 520px"
+              sizes="(max-width: 900px) 100vw, (max-width: 1920px) 520px, 32vw"
               src={cdnImage(imageFile)}
               {...imageDims(imageFile)}
               alt={`${title} — illustrative photo`}

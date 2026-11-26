@@ -7,7 +7,7 @@ import styles from "./index.module.css";
 
 const TEAM_PHOTO_WIDTH = 7743;
 const TEAM_PHOTO_HEIGHT = 5165;
-const TEAM_PHOTO_SIZES = "(max-width: 75rem) 100vw, 1200px";
+const TEAM_PHOTO_SIZES = "(max-width: 75rem) 100vw, (max-width: 1920px) 1200px, 64vw";
 
 const AboutTeamSection = () => (
   <section className={styles.section} aria-labelledby="team-heading">

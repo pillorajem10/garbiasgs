@@ -40,7 +40,7 @@ const MissionVisionMissionSection = () => (
 
       <Reveal delay={150} className={styles.imageFrame}>
         <OptimizedImage
-          sizes="(max-width: 900px) 100vw, 520px"
+          sizes="(max-width: 900px) 100vw, (max-width: 1920px) 520px, 32vw"
           src={cdnImage("DJI_0180.JPG")}
           {...imageDims("DJI_0180.JPG")}
           alt="Garbia mission — engineering team and equipment in the field"

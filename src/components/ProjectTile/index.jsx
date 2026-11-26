@@ -12,7 +12,7 @@ export default function ProjectTile({ to, title, thumbnail, photoCount, ...rest 
   const content = (
     <>
       <OptimizedImage
-        sizes="(max-width: 640px) 100vw, 300px"
+        sizes="(max-width: 640px) 100vw, (max-width: 1920px) 300px, 17vw"
         src={cdnImage(`projects/${thumbnail}`)}
         alt={`${title} geotechnical project site`}
         className={styles.image}

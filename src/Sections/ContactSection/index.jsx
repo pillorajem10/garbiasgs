@@ -9,7 +9,7 @@ import styles from "./index.module.css";
 
 const ENGINEER_PHOTO_WIDTH = 5304;
 const ENGINEER_PHOTO_HEIGHT = 7952;
-const ENGINEER_PHOTO_SIZES = "(max-width: 900px) 100vw, 520px";
+const ENGINEER_PHOTO_SIZES = "(max-width: 560px) 46vw, (max-width: 1920px) 310px, 20vw";
 
 const ContactSection = () => (
   <section className={styles.section} aria-labelledby="contact-heading">
@@ -99,7 +99,10 @@ const ContactSection = () => (
             </Link>
           </section>
 
-          <section className={styles.detailBlock} aria-labelledby="website-heading">
+          <section
+            className={`${styles.detailBlock} ${styles.wideBlock}`}
+            aria-labelledby="website-heading"
+          >
             <h3 id="website-heading" className={styles.blockTitle}>
               Visit Our Website
             </h3>

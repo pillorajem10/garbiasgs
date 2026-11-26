@@ -169,3 +169,9 @@
     position: static;
   }
 }
+
+@media (max-height: 820px) {
+  .sidebar {
+    position: static;
+  }
+}

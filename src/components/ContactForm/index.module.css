@@ -23,6 +23,10 @@
     box-shadow var(--duration-base) var(--ease-out);
 }
 
+textarea.input {
+  height: clamp(7rem, 22svh, 11rem);
+}
+
 .input:hover {
   border-color: var(--color-text);
 }

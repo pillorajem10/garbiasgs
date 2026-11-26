@@ -73,3 +73,12 @@
   font-weight: 600;
   color: var(--color-accent-bright);
 }
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-cta);
+}

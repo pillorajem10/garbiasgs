@@ -45,7 +45,7 @@ const HomeCompanyWithHeartSection = () => {
         <div ref={mediaRef} className={styles.media}>
           <Reveal className={styles.frame}>
             <OptimizedImage
-              sizes="(max-width: 900px) 100vw, 600px"
+              sizes="(max-width: 900px) 100vw, (max-width: 1920px) 600px, 32vw"
               src={slides[currentSlide]}
               alt={`Community and charity work by Garbia, image ${currentSlide + 1} of ${slides.length}`}
               className={styles.slide}

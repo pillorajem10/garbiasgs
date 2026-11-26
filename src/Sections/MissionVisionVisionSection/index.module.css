@@ -58,7 +58,9 @@
 
 .imageFrame {
   overflow: hidden;
+  width: 100%;
   aspect-ratio: 4 / 5;
+  max-height: min(78svh, 40rem);
   border-radius: var(--radius-sharp);
   box-shadow: var(--shadow-lg);
 }

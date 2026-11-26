@@ -21,8 +21,6 @@
 .columns,
 .copy {
   width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
 }
 
 .callToAction {
@@ -126,13 +124,19 @@
   color: var(--color-on-dark-subtle);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1199px) {
   .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .brandColumn {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

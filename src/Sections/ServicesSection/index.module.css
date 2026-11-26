@@ -29,7 +29,7 @@
 .imageFrame {
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  max-height: 34rem;
+  max-height: min(34rem, 74svh);
   width: 100%;
   border-radius: var(--radius-sharp);
   box-shadow: var(--shadow-card);

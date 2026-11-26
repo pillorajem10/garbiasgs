@@ -1,8 +1,8 @@
 .root {
-  --portrait-width: 10rem;
-  --bubble-size: 3.5rem;
+  --portrait-width: var(--floating-portrait-width);
+  --bubble-size: clamp(2.5rem, 6.5svh, 3.5rem);
   position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
+  right: max(0.75rem, env(safe-area-inset-right));
   bottom: 0;
   z-index: var(--z-floating);
   display: flex;
@@ -62,8 +62,8 @@
 }
 
 .icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 45%;
+  height: 45%;
 }
 
 .toggle:focus-visible {
@@ -116,6 +116,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+  max-height: calc(100svh - var(--nav-height) - var(--bubble-size) - 2rem);
+  overflow-y: auto;
   padding: var(--space-lg);
   border-top: 3px solid var(--color-cta);
   border-radius: var(--radius-sharp);
@@ -183,16 +185,45 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 599px), (max-height: 500px) {
   .root {
-    --portrait-width: 6.75rem;
-    --bubble-size: 3rem;
-    right: max(0.75rem, env(safe-area-inset-right));
+    --bubble-size: 3.25rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
-  .icon {
-    width: 1.3rem;
-    height: 1.3rem;
+  .toggle {
+    width: var(--bubble-size);
+    height: var(--bubble-size);
+  }
+
+  .frame {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .iconBubble {
+    position: static;
+  }
+
+  .toggle:focus-visible .iconBubble {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .panel {
+    padding-bottom: var(--space-xs);
+  }
+}
+
+@media (max-height: 500px) {
+  .text {
+    display: none;
   }
 }
 

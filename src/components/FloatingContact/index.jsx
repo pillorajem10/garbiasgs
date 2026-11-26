@@ -9,7 +9,7 @@ import styles from "./index.module.css";
 const CONTACT_PATH = "/contact";
 const PORTRAIT_WIDTH = 1447;
 const PORTRAIT_HEIGHT = 2284;
-const PORTRAIT_SIZES = "(max-width: 767px) 108px, 160px";
+const PORTRAIT_SIZES = "(max-width: 767px) 90px, (max-width: 1920px) 150px, 270px";
 
 const PhoneIcon = () => (
   <svg

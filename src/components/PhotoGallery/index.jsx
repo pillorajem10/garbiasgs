@@ -41,7 +41,7 @@ export default function PhotoGallery({
               <OptimizedImage
                 src={image.src}
                 alt=""
-                sizes="(max-width: 640px) 100vw, 280px"
+                sizes="(max-width: 640px) 100vw, (max-width: 1920px) 280px, 16vw"
                 className={styles.thumbnail}
               />
               <span className={styles.corner} aria-hidden="true" />

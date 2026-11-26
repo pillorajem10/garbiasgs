@@ -59,7 +59,7 @@
   --space-2xl: 3rem;
 
   /* Section rhythm */
-  --space-section: clamp(2rem, 5vw, 4rem);
+  --space-section: clamp(2rem, min(5vw, 7svh), 4rem);
   --section-padding-y: 2.5rem;
   --section-padding-x: 1.25rem;
   --section-padding-x-lg: 2.5rem;
@@ -98,8 +98,8 @@
   --container-max: 75rem;
   --container-padding-x: clamp(1.25rem, 4vw, 3rem);
 
-  --text-display: clamp(2.5rem, 1rem + 5.4vw, 4.75rem);
-  --text-hero: clamp(2.3rem, 1rem + 4vw, 4rem);
+  --text-display: clamp(2.5rem, min(1rem + 5.4vw, 1rem + 8svh), 4.75rem);
+  --text-hero: clamp(2.3rem, min(1rem + 4vw, 0.75rem + 7svh), 4rem);
   --text-h1: clamp(2.1rem, 1rem + 3.2vw, 3.25rem);
   --text-h2: clamp(1.7rem, 1rem + 2vw, 2.4rem);
   --text-h3: clamp(1.3rem, 1rem + 1vw, 1.7rem);
@@ -137,6 +137,35 @@
 
   /* Smallest comfortable tap target (WCAG 2.5.5 target size) */
   --tap-target-min: 44px;
+
+  --floating-portrait-width: clamp(4.25rem, min(14svh, 12vw), 9rem);
+}
+
+@media (min-width: 1921px) {
+  :root {
+    --container-max: 82rem;
+  }
+}
+
+@media (min-width: 2561px) {
+  :root {
+    --container-max: 86rem;
+  }
+}
+
+@media (max-height: 760px) {
+  :root {
+    --nav-height: 4.25rem;
+    --space-2xl: 2.25rem;
+  }
+}
+
+@media (max-height: 500px) {
+  :root {
+    --nav-height: 3.75rem;
+    --space-xl: 1.5rem;
+    --space-2xl: 1.75rem;
+  }
 }
 
 * {
@@ -169,6 +198,20 @@ body {
   background-color: var(--color-hero-base);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+@media (min-width: 1921px) {
+  html,
+  body {
+    font-size: clamp(17px, min(0.3125vw + 11px, 2svh), 19px);
+  }
+}
+
+@media (min-width: 2561px) {
+  html,
+  body {
+    font-size: clamp(19px, min(0.82vw - 2px, 2.2svh), 34px);
+  }
 }
 
 @supports not (overflow: clip) {

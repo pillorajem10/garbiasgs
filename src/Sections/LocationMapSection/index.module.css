@@ -68,7 +68,9 @@
 
 .mapFrame {
   overflow: hidden;
+  width: 100%;
   aspect-ratio: 16 / 10;
+  max-height: max(18rem, 70svh);
   background-color: var(--color-primary-deep);
   border-radius: var(--radius-sharp);
   box-shadow: var(--shadow-card);

@@ -34,7 +34,9 @@
 
 .frame {
   overflow: hidden;
+  width: 100%;
   aspect-ratio: 16 / 10;
+  max-height: 78svh;
   background-color: var(--color-primary-deep);
   border-radius: var(--radius-sharp);
   box-shadow: var(--shadow-lg);

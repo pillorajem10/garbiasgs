@@ -109,6 +109,12 @@
   transform: translateX(0.4rem);
 }
 
+@media (max-height: 500px) {
+  .tile {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 @media (hover: none) {
   .info {
     transform: none;

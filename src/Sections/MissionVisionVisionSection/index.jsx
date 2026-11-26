@@ -17,7 +17,7 @@ const MissionVisionVisionSection = () => (
     <div className={styles.inner}>
       <Reveal className={styles.imageFrame}>
         <OptimizedImage
-          sizes="(max-width: 900px) 100vw, 520px"
+          sizes="(max-width: 900px) 100vw, (max-width: 1920px) 520px, 32vw"
           src={cdnImage("DJI_0059.jpg")}
           {...imageDims("DJI_0059.jpg")}
           alt="Garbia vision — quality geotechnical services in practice"

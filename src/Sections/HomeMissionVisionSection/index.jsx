@@ -19,7 +19,7 @@ const HomeMissionVisionSection = () => (
         <Reveal as="article" className={styles.column}>
           <div className={styles.imageFrame}>
             <OptimizedImage
-              sizes="(max-width: 900px) 100vw, 580px"
+              sizes="(max-width: 900px) 100vw, (max-width: 1920px) 580px, 32vw"
               src={cdnImage("DJI_0226.jpg")}
               {...imageDims("DJI_0226.jpg")}
               alt="Garbia team at a project site illustrating the company mission"
@@ -45,7 +45,7 @@ const HomeMissionVisionSection = () => (
         <Reveal as="article" delay={150} className={styles.column}>
           <div className={styles.imageFrame}>
             <OptimizedImage
-              sizes="(max-width: 900px) 100vw, 580px"
+              sizes="(max-width: 900px) 100vw, (max-width: 1920px) 580px, 32vw"
               src={cdnImage("DJI_0059.jpg")}
               {...imageDims("DJI_0059.jpg")}
               alt="Geotechnical field work representing Garbia vision for quality infrastructure"

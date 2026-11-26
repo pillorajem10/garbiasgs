@@ -35,7 +35,7 @@ const HomeObjectivesSection = () => (
 
       <Reveal delay={150} className={styles.imageFrame}>
         <OptimizedImage
-          sizes="(max-width: 900px) 100vw, 460px"
+          sizes="(max-width: 900px) 100vw, (max-width: 1920px) 460px, 28vw"
           src={cdnImage("home1.jpg")}
           {...imageDims("home1.jpg")}
           alt="Garbia engineering and laboratory operations supporting company objectives"

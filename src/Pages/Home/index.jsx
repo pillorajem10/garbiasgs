@@ -1,5 +1,6 @@
 import HomeBannerSection from "@sections/HomeBannerSection";
 import HomeIntroSection from "@sections/HomeIntroSection";
+import HomeTeamSection from "@sections/HomeTeamSection";
 import HomeServicesSection from "@sections/HomeServicesSection";
 import ProcessSection from "@components/ProcessSection";
 import HomeProjectsSection from "@sections/HomeProjectsSection";
@@ -13,6 +14,7 @@ const Page = () => (
   <>
     <HomeBannerSection />
     <HomeIntroSection />
+    <HomeTeamSection />
     <HomeServicesSection />
     <ProcessSection
       id="home-process"
