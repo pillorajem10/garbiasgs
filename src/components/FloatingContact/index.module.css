@@ -185,43 +185,29 @@
   }
 }
 
-@media (max-width: 599px), (max-height: 500px) {
+@media (max-width: 599px) {
   .root {
-    --bubble-size: 3.25rem;
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-  }
-
-  .toggle {
-    width: var(--bubble-size);
-    height: var(--bubble-size);
-  }
-
-  .frame {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .iconBubble {
-    position: static;
-  }
-
-  .toggle:focus-visible .iconBubble {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-
-  .panel {
-    padding-bottom: var(--space-xs);
+    --bubble-size: 2.75rem;
+    right: max(0.25rem, env(safe-area-inset-right));
   }
 }
 
 @media (max-height: 500px) {
+  .root {
+    --bubble-size: 2.5rem;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--space-lg);
+  }
+
+  .panel {
+    padding-bottom: var(--space-sm);
+  }
+
+  .card {
+    max-height: calc(100svh - var(--nav-height) - 1.5rem);
+  }
+
   .text {
     display: none;
   }
