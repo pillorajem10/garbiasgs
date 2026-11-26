@@ -1,6 +1,8 @@
 import http from "node:http";
 import { config, findMissingSettings } from "./config.mjs";
-import { sendInquiry } from "./mailer.mjs";
+import { createDelivery } from "./delivery.mjs";
+import { sendInquiry, verifyMailServer } from "./mailer.mjs";
+import { createOutbox } from "./outbox.mjs";
 import { createRateLimiter } from "./rateLimiter.mjs";
 import { isHoneypotFilled, validateInquiry } from "./validation.mjs";
 
@@ -15,6 +17,12 @@ if (missingSettings.length > 0) {
 }
 
 const rateLimiter = createRateLimiter(config.rateLimit);
+const delivery = createDelivery({
+  outbox: createOutbox(config.outbox),
+  send: sendInquiry,
+  verify: verifyMailServer,
+  timing: config.delivery,
+});
 
 function sendJson(response, statusCode, body) {
   response.writeHead(statusCode, { "Content-Type": "application/json" });
@@ -90,24 +98,31 @@ async function handleInquiry(request, response) {
   rateLimiter.record(clientId);
 
   try {
-    await sendInquiry(values);
-    sendJson(response, 200, { ok: true });
+    const outcome = await delivery.submit(values);
+    if (outcome === "queued") sendJson(response, 202, { ok: true, queued: true });
+    else sendJson(response, 200, { ok: true });
   } catch (error) {
     console.error("Could not send inquiry:", error.message);
     sendJson(response, 502, { error: "send_failed" });
   }
 }
 
-const server = http.createServer(async (request, response) => {
+async function route(request, response) {
   const { pathname } = new URL(request.url, "http://localhost");
 
   if (pathname === HEALTH_PATH && request.method === "GET") {
-    sendJson(response, 200, { ok: true });
+    const { isHealthy, pendingCount } = await delivery.readStatus();
+    sendJson(response, 200, { ok: true, mailHealthy: isHealthy, pending: pendingCount });
     return;
   }
 
   if (pathname !== CONTACT_PATH) {
     sendJson(response, 404, { error: "not_found" });
+    return;
+  }
+
+  if (request.method === "GET" && !(await delivery.readStatus()).isHealthy) {
+    sendJson(response, 503, { error: "mail_unavailable" });
     return;
   }
 
@@ -118,7 +133,19 @@ const server = http.createServer(async (request, response) => {
   }
 
   await handleInquiry(request, response);
+}
+
+const server = http.createServer(async (request, response) => {
+  try {
+    await route(request, response);
+  } catch (error) {
+    console.error("Request failed:", error.message);
+    if (response.headersSent) response.end();
+    else sendJson(response, 500, { error: "server_error" });
+  }
 });
+
+delivery.start();
 
 server.listen(config.port, () => {
   console.log(`Contact API listening on port ${config.port}${config.isDryRun ? " (dry run)" : ""}`);

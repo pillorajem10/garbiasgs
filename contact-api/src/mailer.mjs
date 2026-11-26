@@ -9,6 +9,9 @@ function createTransport() {
     port: config.smtp.port,
     secure: config.smtp.isSecure,
     auth: { user: config.smtp.user, pass: config.smtp.password },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
   });
 }
 
@@ -20,6 +23,10 @@ function buildBody({ name, email, phone, message }) {
   const details = [`Name: ${name}`, `Email: ${email}`];
   if (phone) details.push(`Phone: ${phone}`);
   return [message, "", "---", ...details, "", "Sent from the garbiagroup.com contact form."].join("\n");
+}
+
+export async function verifyMailServer() {
+  await transport.verify();
 }
 
 export async function sendInquiry(inquiry) {

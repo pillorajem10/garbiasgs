@@ -1,0 +1,28 @@
+name: Contact form monitor
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check that the contact form can deliver email
+        run: |
+          for attempt in 1 2 3; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://garbiagroup.com/api/contact || true)
+            if [ "$status" = "405" ]; then
+              echo "Contact form email service is healthy"
+              exit 0
+            fi
+            echo "Attempt $attempt returned HTTP $status"
+            if [ "$attempt" != "3" ]; then sleep 60; fi
+          done
+          echo "::error::The contact form is not working (HTTP $status). 502 means the email service is down. 503 means it cannot reach the mail server or has inquiries waiting to be sent."
+          exit 1

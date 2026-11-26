@@ -26,3 +26,4 @@ dist-ssr
 tools/images/image-source
 tools/images/image-output
 contact-api/.env
+contact-api/data

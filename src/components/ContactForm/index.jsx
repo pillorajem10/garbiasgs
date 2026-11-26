@@ -5,6 +5,7 @@ import { validateField, validateForm } from "./validation";
 import styles from "./index.module.css";
 
 const CONTACT_ENDPOINT = "/api/contact";
+const REQUEST_TIMEOUT_MS = 45000;
 const EMPTY_VALUES = { name: "", email: "", phone: "", message: "", website: "" };
 
 const FIELDS = [
@@ -15,13 +16,20 @@ const FIELDS = [
 ];
 
 async function sendInquiry(values) {
-  const response = await fetch(CONTACT_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(values),
-  });
-  const result = await response.json().catch(() => ({}));
-  return { isOk: response.ok, fieldErrors: result.fields };
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(CONTACT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+      signal: controller.signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    return { isOk: response.ok, fieldErrors: result.fields };
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 export default function ContactForm() {
@@ -85,7 +93,7 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div className={styles.success} role="status">
-        <h3 className={styles.successTitle}>Thank you, your message was sent</h3>
+        <h3 className={styles.successTitle}>Thank you, we received your message</h3>
         <p>
           We received your inquiry and will reply to {values.email}. For urgent matters you can
           also call{" "}
@@ -154,9 +162,13 @@ export default function ContactForm() {
 
       {status === "failed" && (
         <p className={styles.failure} role="alert">
-          We could not send your message. Please try again, or email us at{" "}
+          We could not send your message. Please try again, email us at{" "}
           <a href={`mailto:${BUSINESS.email}`} className={styles.successLink}>
             {BUSINESS.email}
+          </a>
+          , or call{" "}
+          <a href={`tel:${BUSINESS.telephone}`} className={styles.successLink}>
+            {BUSINESS.telephoneDisplay}
           </a>
           .
         </p>
